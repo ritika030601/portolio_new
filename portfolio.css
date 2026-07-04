@@ -686,7 +686,7 @@ section { position: relative; z-index: 2; }
   align-items: center; justify-content: center;
 }
 .timeline-block {
-  width: 150px; height: 150px; padding: 18px;
+  width: 160px; height: 148px; padding: 18px;
   border: 2px solid var(--border); border-radius: 12px; background: var(--surface);
   transition: border-color 450ms ease-out, transform 450ms ease-out, box-shadow 450ms ease-out, background 450ms ease-out;
   position: relative;
