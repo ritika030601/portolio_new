@@ -317,7 +317,7 @@ img {
 .section-flex {
   display: grid;
   grid-template-columns: 2.0fr 1fr;
-  gap: var(--sp-2);
+  gap: calc(var(--sp-2) * 0.5);
   align-items: center;
 }
 
@@ -333,7 +333,7 @@ img {
 }
 
 .section-image {
-  width: 50%;
+  width: 78%;
   height: auto;
   border-radius: 0;
   background: transparent;
@@ -634,11 +634,13 @@ img {
 .process-step {
   text-align: center;
   position: relative;
-  min-width: 104px;
+  width: 80%;
+  min-width: 72px;
+  margin: 0 auto;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: calc(var(--sp-4) * 0.8);
+  padding: calc(var(--sp-4) * 0.65);
   transition: border-color 450ms ease-out, transform 450ms ease-out, box-shadow 450ms ease-out, background 450ms ease-out;
 }
 
@@ -652,13 +654,13 @@ img {
 .process-step:not(:last-child)::after {
   content: "\2192";
   position: absolute;
-  right: -34px;
+  right: -38px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--accent-lt);
-  font-size: 1.44rem;
-  font-weight: 700;
-  padding: 0 0.8rem;
+  font-size: 2.24rem;
+  font-weight: 900;
+  padding: 0 1.2rem;
 }
 
 .process-step-num {
