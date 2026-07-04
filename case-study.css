@@ -1016,6 +1016,29 @@ img {
   color: var(--accent);
 }
 
+.persona-card,
+.quote-card,
+.ia-node,
+.progression-col,
+.progression-note,
+.decision-card,
+.process-step {
+  transition: border-color 450ms ease-out, transform 450ms ease-out, box-shadow 450ms ease-out, background 450ms ease-out;
+}
+
+.persona-card:hover,
+.quote-card:hover,
+.ia-node:hover,
+.progression-col:hover,
+.progression-note:hover,
+.decision-card:hover,
+.process-step:hover {
+  transform: translateY(-6px);
+  border-color: rgba(160, 115, 42, 0.45);
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(196, 151, 67, 0.05) 100%);
+  box-shadow: 0 18px 36px rgba(47, 36, 27, 0.12);
+}
+
 /* ── Decision Cards (1 screen : 1 reasoned choice) ────────────── */
 .decision-grid {
   display: grid;
