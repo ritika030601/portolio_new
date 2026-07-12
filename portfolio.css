@@ -564,6 +564,7 @@ section { position: relative; z-index: 2; }
   font-family: var(--body-font);
   font-size: clamp(28px, 3.5vw, 42px);
   font-weight: 700; margin-bottom: 14px; line-height: 1.2;
+  color: var(--gold);
 }
 .featured-desc {
   font-size: 14px; line-height: 1.7;

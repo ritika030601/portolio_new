@@ -650,6 +650,10 @@ img {
     gap: var(--sp-2);
   }
 
+  .section-image-col {
+    display: none;
+  }
+
   .topbar-nav {
     gap: 6px;
   }
@@ -659,7 +663,8 @@ img {
     padding: 5px 9px;
   }
 
-  .hero h1 { font-size: var(--fs-xl); }
+  .hero h1 { font-size: 1.8rem; }
+  .case-study-number { font-size: 0.95rem; }
 
   .section-two-col {
     grid-template-columns: 1fr;
@@ -688,7 +693,8 @@ img {
 @media (max-width: 480px) {
   .container { padding: 0 var(--sp-2); }
   .hero { padding: var(--sp-4) 0 var(--sp-3); }
-  .hero h1 { font-size: var(--fs-lg); }
+  .hero h1 { font-size: 1.45rem; line-height: 1.2; }
+  .case-study-number { font-size: 0.85rem; }
   .stats-row { grid-template-columns: 1fr 1fr; }
 }
 
