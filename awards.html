@@ -7,6 +7,15 @@
     <link rel="stylesheet" href="portfolio.css" />
   </head>
   <body>
+    <div class="nav-drawer" id="navDrawer">
+      <button class="nav-drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+      <a href="index.html">Home</a>
+      <a href="craft.html">About Me</a>
+      <a href="journey.html">Journey</a>
+      <a href="awards.html">Awards</a>
+      <a href="connect.html">Connect</a>
+    </div>
+
     <!-- â•â•â•â•â•â•â• NAV â•â•â•â•â•â•â• -->
     <nav id="nav">
       <a href="index.html" class="nav-logo">Ritika <span>Hasani</span></a>
@@ -17,6 +26,9 @@
         <li><a href="awards.html">Awards</a></li>
         <li><a href="connect.html">Connect</a></li>
       </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
 
     <!-- â•â•â•â•â•â•â• CREDENTIALS â•â•â•â•â•â•â• -->
@@ -80,6 +92,28 @@
     <script>
       const nav = document.getElementById("nav");
       const navLogo = document.querySelector(".nav-logo");
+      const hamburger = document.getElementById("hamburger");
+      const drawer = document.getElementById("navDrawer");
+      const drawerClose = document.getElementById("drawerClose");
+
+      const openDrawer = () => {
+        hamburger?.classList.add("open");
+        drawer?.classList.add("open");
+        document.body.classList.add("nav-open");
+      };
+
+      const closeDrawer = () => {
+        hamburger?.classList.remove("open");
+        drawer?.classList.remove("open");
+        document.body.classList.remove("nav-open");
+      };
+
+      hamburger?.addEventListener("click", openDrawer);
+      drawerClose?.addEventListener("click", closeDrawer);
+      drawer?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeDrawer));
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) closeDrawer();
+      });
 
       window.addEventListener("scroll", () => {
         nav.classList.toggle("scrolled", window.scrollY > 60);
@@ -104,7 +138,7 @@
       // Set active nav link
       const setActiveNav = () => {
         const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        const navLinks = document.querySelectorAll('.nav-links a');
+        const navLinks = document.querySelectorAll('.nav-links a, #navDrawer a');
         navLinks.forEach(link => {
           link.classList.remove('active');
           if (link.getAttribute('href') === currentPage) {

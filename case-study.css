@@ -54,6 +54,9 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
+body.nav-open {
+  overflow: hidden;
+}
 
 a {
   color: inherit;
@@ -102,6 +105,65 @@ img {
 }
 .brand span {
   color: var(--accent);
+}
+
+.topbar-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 110;
+}
+.topbar-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.topbar-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.topbar-toggle.open span:nth-child(2) { opacity: 0; }
+.topbar-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.topbar-drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 105;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.topbar-drawer.open { opacity: 1; pointer-events: all; }
+.topbar-drawer a {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-decoration: none;
+}
+.topbar-drawer a:hover,
+.topbar-drawer a.active { color: var(--accent); }
+.topbar-drawer-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text);
+  padding: 8px;
 }
 
 /* Primary navigation links */
@@ -161,6 +223,21 @@ img {
 .back-link:hover {
   color: var(--accent);
   border-color: var(--accent-lt);
+}
+
+/* ── Responsive Header ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .topbar { padding: 0 20px; }
+  .topbar-nav { display: none; }
+  .topbar-toggle { display: flex; }
+  .topbar-drawer { display: flex; }
+  .topbar-inner { height: 56px; }
+}
+
+@media (max-width: 600px) {
+  .topbar { padding: 0 16px; }
+  .container { padding: 0 16px; }
+  .brand { font-size: 0.95rem; }
 }
 
 /* ── Reveal Animation ────────────────────────────────────── */

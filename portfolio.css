@@ -35,6 +35,9 @@ body {
   color: var(--text);
   overflow-x: hidden;
 }
+body.nav-open {
+  overflow: hidden;
+}
 p, li,
 .section-subtitle, .hero-statement, .about-body,
 .project-desc, .featured-desc, .process-step-body,

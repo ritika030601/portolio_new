@@ -9,12 +9,23 @@
 <body>
 
 <!-- ------- TOP BAR ------- -->
+<div class="topbar-drawer" id="topbarDrawer">
+  <button class="topbar-drawer-close" id="topbarDrawerClose" aria-label="Close menu">×</button>
+  <a href="index.html">Home</a>
+  <a href="craft.html">About Me</a>
+  <a href="journey.html">Journey</a>
+  <a href="connect.html">Connect</a>
+</div>
+
 <header class="topbar">
   <div class="container topbar-inner">
     <a class="brand" href="index.html">Ritika <span>Hasani</span></a>
     <ul class="topbar-nav">
       <li><a href="index.html#work" class="next-link">Back to Work</a></li>
     </ul>
+    <button class="topbar-toggle" id="topbarToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -371,6 +382,29 @@
 </main>
 
 <script>
+  const toggle = document.getElementById("topbarToggle");
+  const drawer = document.getElementById("topbarDrawer");
+  const drawerClose = document.getElementById("topbarDrawerClose");
+
+  const openDrawer = () => {
+    toggle?.classList.add("open");
+    drawer?.classList.add("open");
+    document.body.classList.add("nav-open");
+  };
+
+  const closeDrawer = () => {
+    toggle?.classList.remove("open");
+    drawer?.classList.remove("open");
+    document.body.classList.remove("nav-open");
+  };
+
+  toggle?.addEventListener("click", openDrawer);
+  drawerClose?.addEventListener("click", closeDrawer);
+  drawer?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeDrawer));
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900) closeDrawer();
+  });
+
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -385,8 +419,8 @@
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".topbar-nav a").forEach((link) => {
-    if (link.getAttribute("href") === currentPage) link.classList.add("active");
+  document.querySelectorAll(".topbar-nav a, .topbar-drawer a").forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === currentPage);
   });
 </script>
 
