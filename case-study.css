@@ -228,16 +228,18 @@ img {
 /* ── Responsive Header ─────────────────────────────────── */
 @media (max-width: 900px) {
   .topbar { padding: 0 20px; }
-  .topbar-nav { display: none; }
-  .topbar-toggle { display: flex; }
+  .topbar-nav { display: flex; margin-left: auto; }
+  .topbar-nav li a { font-size: 10px; padding: 6px 10px; }
+  .topbar-toggle { display: flex; margin-left: 8px; }
   .topbar-drawer { display: flex; }
-  .topbar-inner { height: 56px; }
+  .topbar-inner { min-height: 56px; height: auto; padding: 10px 0; gap: 10px; }
 }
 
 @media (max-width: 600px) {
   .topbar { padding: 0 16px; }
   .container { padding: 0 16px; }
   .brand { font-size: 0.95rem; }
+  .topbar-nav li a { font-size: 9px; padding: 5px 8px; white-space: nowrap; }
 }
 
 /* ── Reveal Animation ────────────────────────────────────── */
@@ -685,9 +687,19 @@ img {
   }
 
   .cs-footer {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
   }
+  .cs-footer > div { flex: 1; min-width: 0; }
+  .cs-footer .btn-primary {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 14px;
+  }
+  .cs-footer-title { font-size: 1rem; }
 }
 
 @media (max-width: 480px) {
@@ -1226,8 +1238,20 @@ img {
   .progression-grid { grid-template-columns: 1fr; }
   .wireframe-grid { grid-template-columns: 1fr; }
   .decision-grid { grid-template-columns: 1fr; }
-  .gallery { flex-wrap: wrap; }
-  .gallery img { flex: 0 0 100%; min-width: auto; }
+  .gallery {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+  .gallery img {
+    flex: 0 0 78%;
+    min-width: 180px;
+    max-width: 220px;
+    width: auto;
+    height: auto;
+    scroll-snap-align: start;
+  }
   .journey-table { font-size: var(--fs-xs); }
   .journey-table th, .journey-table td { padding: 6px; }
 }
