@@ -1298,3 +1298,39 @@ img {
   .journey-table { font-size: var(--fs-xs); }
   .journey-table th, .journey-table td { padding: 6px; }
 }
+
+/* ── Mobile hardening for case studies ───────────────────── */
+html, body { width: 100%; max-width: 100%; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+p, li, a, h1, h2, h3, h4, th, td, span { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .topbar-drawer a,
+  .topbar-drawer-close,
+  .topbar-toggle { min-height: 44px; }
+  .topbar-drawer-close { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+@media (max-width: 768px) {
+  .hero, .section, .section-two-col, .section-flex,
+  .stats-row, .process-strip, .persona-grid, .ia-row,
+  .progression-grid, .wireframe-grid, .decision-grid,
+  .gallery, .cs-footer { min-width: 0; }
+  .journey-table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gallery { scroll-snap-type: x mandatory; }
+  .gallery img { scroll-snap-align: start; }
+}
+
+@media (max-width: 480px) {
+  .topbar-inner { gap: 8px; }
+  .brand { max-width: calc(100% - 52px); }
+  .hero h1 { overflow-wrap: anywhere; }
+  .stats-row { gap: 10px; }
+  .cs-footer .btn-primary { min-height: 44px; }
+}
