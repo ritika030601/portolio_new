@@ -140,15 +140,21 @@ img {
   z-index: 105;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 24px;
+  justify-content: safe center;
+  gap: clamp(14px, 3.5vh, 24px);
+  padding: 80px 16px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
 .topbar-drawer.open { opacity: 1; pointer-events: all; }
 .topbar-drawer a {
-  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(20px, 5vw, 24px);
   font-weight: 400;
   letter-spacing: 0.06em;
   color: var(--text);
@@ -158,8 +164,8 @@ img {
 .topbar-drawer a.active { color: var(--accent); }
 .topbar-drawer-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
   width: 44px;
   height: 44px;
   background: none;
@@ -756,6 +762,18 @@ img {
   .cs-footer-title { font-size: 1.05rem; }
 }
 
+@media (min-width: 481px) and (max-width: 768px) {
+  .topbar {
+    padding-top: env(safe-area-inset-top);
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+  .container {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+}
+
 /* ============================================================
    ADDED FOR DEEP CASE STUDIES (Avptivo / Aura Estate rebuild)
    Reuses existing variables — no new colors or fonts introduced.
@@ -1341,6 +1359,15 @@ p, li, a, h1, h2, h3, h4, th, td, span { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 480px) {
+  .topbar {
+    padding-top: env(safe-area-inset-top);
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .container {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
   .topbar-inner { gap: 8px; }
   .brand { max-width: calc(100% - 52px); }
   .hero h1 { overflow-wrap: anywhere; }
