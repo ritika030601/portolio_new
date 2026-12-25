@@ -566,7 +566,7 @@ section { position: relative; z-index: 2; }
 }
 .featured-desc {
   font-size: 14px; line-height: 1.7;
-  color: var(--copy-muted); max-width: 480px; margin-bottom: 20px;
+  color: var(--copy-muted); width: 100%; max-width: 760px; margin-bottom: 20px;
 }
 .featured-metrics {
   display: grid; grid-template-columns: repeat(3,1fr);
