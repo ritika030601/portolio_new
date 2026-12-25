@@ -160,14 +160,27 @@ img {
   position: absolute;
   top: 20px;
   right: 20px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
-  font-size: 32px;
-  line-height: 1;
   cursor: pointer;
   color: var(--text);
-  padding: 8px;
+  padding: 0;
 }
+.topbar-drawer-close::before,
+.topbar-drawer-close::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 21px;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.topbar-drawer-close::before { transform: rotate(45deg); }
+.topbar-drawer-close::after { transform: rotate(-45deg); }
 
 /* Primary navigation links */
 .topbar-nav {

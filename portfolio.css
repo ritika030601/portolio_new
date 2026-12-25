@@ -151,11 +151,24 @@ nav.scrolled { padding: 14px 48px; }
 .nav-drawer a.active { color: var(--gold); }
 .nav-drawer-close {
   position: absolute; top: 20px; right: 20px;
+  width: 44px; height: 44px;
   background: none; border: none;
-  font-size: 32px; line-height: 1;
   cursor: pointer; color: var(--text);
-  padding: 8px; z-index: 120;
+  padding: 0; z-index: 120;
 }
+.nav-drawer-close::before,
+.nav-drawer-close::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 21px;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.nav-drawer-close::before { transform: rotate(45deg); }
+.nav-drawer-close::after { transform: rotate(-45deg); }
 
 /* ═══════════════════════════════════════════
    HERO
